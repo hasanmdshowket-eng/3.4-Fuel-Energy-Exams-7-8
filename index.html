@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMBP 3.4 Fuel Energy Power Plants Exams (Premium)</title>
+    <style>
+        :root {
+            --primary: #0d2538; /* Deep Navy */
+            --secondary: #1a4b78; /* Lighter Navy */
+            --accent: #c5a059; /* Antique Gold */
+            --success: #27ae60;
+            --danger: #c0392b;
+            --bg: #f4f4f9;
+            --card-bg: #ffffff;
+            --text: #2c3e50;
+        }
+        
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background-color: var(--bg);
+            margin: 0;
+            padding: 40px 20px;
+            color: var(--text);
+            line-height: 1.6;
+            font-size: 18px; /* Increased for readability with Serif font */
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 0; /* Padding moved to children for header flush */
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        /* Header Styling - Hero Section */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: #fff;
+            padding: 50px 40px;
+            text-align: center;
+            border-bottom: 5px solid var(--accent);
+            position: relative;
+        }
+        .header h2 { 
+            margin: 0 0 15px 0; 
+            font-size: 36px; 
+            font-weight: normal; 
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .header p {
+            font-style: italic;
+            opacity: 0.9;
+            margin-bottom: 30px;
+            font-size: 20px;
+        }
+        
+        /* Student Info Inputs */
+        .student-info {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .input-field {
+            padding: 12px 15px;
+            border: 1px solid rgba(255,255,255,0.3);
+            background: rgba(255,255,255,0.1);
+            border-radius: 6px;
+            width: 280px;
+            color: #fff;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 18px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+        .input-field::placeholder { color: rgba(255,255,255,0.7); }
+        .input-field:focus {
+            background: rgba(255,255,255,0.2);
+            border-color: var(--accent);
+            box-shadow: 0 0 10px rgba(197, 160, 89, 0.5);
+        }
+        /* Specific style for textareas in body */
+        textarea.input-field {
+            color: var(--text);
+            background: #fdfdfd;
+            border: 1px solid #ddd;
+            width: 100%;
+            height: 100px;
+            margin-top: 15px;
+            resize: vertical;
+        }
+        textarea.input-field:focus {
+            background: #fff;
+            border-color: var(--primary);
+            box-shadow: none;
+        }
+
+        /* Content Wrapper */
+        .content-padding {
+            padding: 50px;
+        }
+
+        /* Section Styling */
+        .section-title {
+            color: var(--primary);
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 10px;
+            margin: 60px 0 30px 0;
+            font-size: 28px;
+            font-weight: bold;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100px;
+            height: 2px;
+            background: var(--primary);
+        }
+
+        /* Question Cards */
+        .question {
+            background: #fff;
+            margin-bottom: 30px;
+            padding: 30px;
+            border: 1px solid #eee;
+            border-left: 5px solid #ddd; /* Default border */
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .question:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+            border-left-color: var(--accent);
+        }
+        .q-text { 
+            font-weight: bold; 
+            font-size: 20px; 
+            margin-bottom: 20px; 
+            color: var(--primary); 
+        }
+
+        /* Options styling */
+        .option-group { display: flex; flex-direction: column; gap: 12px; }
+        .option-label {
+            cursor: pointer;
+            padding: 12px 18px;
+            border-radius: 6px;
+            border: 1px solid #eee;
+            background: #fafafa;
+            transition: background 0.2s, border-color 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 18px;
+        }
+        .option-label:hover { 
+            background-color: #f0f4f8; 
+            border-color: var(--secondary);
+        }
+        input[type="radio"] { 
+            accent-color: var(--primary); 
+            transform: scale(1.3);
+        }
+
+        /* Hint Styling */
+        .hint-toggle {
+            color: var(--accent); /* Gold color for hint text */
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 15px;
+            display: inline-block;
+            font-style: italic;
+            font-weight: bold;
+            border-bottom: 1px dashed var(--accent);
+        }
+        .hint {
+            display: none;
+            background-color: #fdfcf5; /* Very light ivory */
+            padding: 15px;
+            border: 1px solid #f0e6d2;
+            border-left: 4px solid var(--accent);
+            margin-top: 15px;
+            font-size: 16px;
+            color: #555;
+            border-radius: 4px;
+            font-style: italic;
+        }
+
+        /* Visual Charts Container */
+        .chart-container {
+            background: #ffffff;
+            border: 1px solid #e0e0e0;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.02);
+        }
+        .viz-title { 
+            font-size: 14px; 
+            font-weight: bold; 
+            text-transform: uppercase; 
+            color: var(--accent); 
+            letter-spacing: 1px;
+            border-bottom: 1px solid #eee; 
+            padding-bottom: 8px; 
+            margin-bottom: 15px; 
+        }
+
+        /* Tables */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 16px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .data-table th { 
+            background-color: var(--primary); 
+            color: var(--accent); 
+            padding: 15px; 
+            text-align: left; 
+            font-weight: normal;
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+        .data-table td { 
+            padding: 12px 15px; 
+            border-bottom: 1px solid #eee; 
+            background: #fff;
+        }
+        .data-table tr:hover td { background: #f9f9f9; }
+
+        /* Bar Chart */
+        .bar-chart {
+            display: flex;
+            align-items: flex-end;
+            height: 180px;
+            gap: 30px;
+            padding-bottom: 5px;
+            border-bottom: 2px solid #888;
+        }
+        .bar-wrapper { flex: 1; text-align: center; }
+        .bar {
+            background: linear-gradient(to top, var(--secondary), #3a6d9c);
+            width: 50px;
+            margin: 0 auto;
+            border-radius: 4px 4px 0 0;
+            position: relative;
+            transition: height 1s ease;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+        }
+        /* Varied colors for bars if needed, or stick to theme */
+        .bar-val { font-weight: bold; font-size: 14px; margin-bottom: 8px; color: var(--primary); }
+        .bar-label { font-size: 14px; margin-top: 8px; color: #666; font-style: italic; }
+
+        /* Buttons */
+        .btn {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: var(--accent);
+            padding: 18px 50px;
+            border: 1px solid var(--primary);
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 20px;
+            font-family: 'Times New Roman', Times, serif;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: block;
+            margin: 50px auto;
+            box-shadow: 0 10px 25px rgba(13, 37, 56, 0.3);
+            transition: all 0.3s ease;
+        }
+        .btn:hover { 
+            transform: translateY(-3px); 
+            box-shadow: 0 15px 30px rgba(13, 37, 56, 0.4);
+            color: #fff;
+        }
+
+        /* Results Area */
+        .result-box {
+            background: #fafffc;
+            padding: 30px;
+            border: 2px solid var(--success);
+            border-radius: 12px;
+            margin-top: 40px;
+            display: none;
+            text-align: center;
+            animation: fadeIn 0.5s;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .score-large { font-size: 48px; font-weight: bold; color: var(--success); margin-bottom: 15px; }
+        
+        /* Feedback Styling */
+        .correct-answer { color: var(--success); font-weight: bold; }
+        .incorrect-answer { color: var(--danger); text-decoration: line-through; opacity: 0.7; }
+        .explanation { font-size: 16px; color: #555; margin-top: 8px; font-style: italic; display: block; border-top: 1px dotted #ddd; padding-top: 5px;}
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Gorgeous Header -->
+    <div class="header">
+        <h2>SMBP 3.4 Fuel Energy Power Plants Exams</h2>
+        <p>Teacher: MD Showket Hasan</p>
+        <div class="student-info">
+            <input type="text" id="studentName" class="input-field" placeholder="Student Name">
+            <input type="text" id="studentID" class="input-field" placeholder="Student Number">
+        </div>
+    </div>
+
+    <div class="content-padding">
+        <!-- Set 1: MCQs -->
+        <div id="set1">
+            <div class="section-title">Section 1: Analytical & Theoretical MCQs (25 Questions)</div>
+
+            <!-- Q1 -->
+            <div class="question" id="q1-block">
+                <div class="q-text">1. What percentage of Thailand's electricity generation mix was accounted for by natural gas in 2024?</div>
+                <div class="option-group">
+                    <label class="option-label"><input type="radio" name="q1" value="a"> A) 56%</label>
+                    <label class="option-label"><input type="radio" name="q1" value="b"> B) 68.3%</label>
+                    <label class="option-label"><input type="radio" name="q1" value="c"> C) 48%</label>
+                    <label class="option-label"><input type="radio" name="q1" value="d"> D) 57.5%</label>
+                </div>
+                <div class="hint-toggle" onclick="toggleHint('h1')">Show Guided Learning Hint</div>
+                <div id="h1" class="hint">Guided Learning: Natural gas is the dominant fuel, piped from the Gulf. Look for the highest figure > 60%.</div>
+            </div>
+
+            <!-- Q2 -->
+            <div class="question" id="q2-block">
+                <div class="q-text">2. Which of the following is NOT a major coal-fired power plant in Thailand?</div>
+                <div class="option-group">
+                    <label class="option-label"><input type="radio" name="q2" value="a"> A) Mae Moh Power Plant</label>
+                    <label class="option-label"><input type="radio" name="q2" value="b"> B) BLCP Power Plant</label>
+                    <label class="option-label"><input type="radio" name="q2" value="c"> C) Fang Geothermal Plant</label>
+                    <label class="option-label"><input type="radio" name="q2" value="d"> D) Tha Tum Power Station</label>
+                </div>
+                <div class="hint-toggle" onclick="toggleHint('h2')">Show Guided Learning Hint</div>
+                <div id="h2" class="hint">Guided Learning: Identify the plant that uses heat from the earth rather than burning fuel.</div>
+            </div>
+
+            <!-- Q3 -->
+            <div class="question" id="q3-block">
+                <div class="q-text">3. What is the total planned capacity for Thailand's hydro-solar integration master plan by 2037?</div>
+                <div class="option-group">
+                    <label class="option-label"><input type="radio" name="q3" value="a"> A) 1,434 MW</label>
+                    <label class="option-label"><input type="radio" name="q3" value="b"> B) 2,220 MW</label>
+                    <label class="option-label"><input type="radio" name="q3" value="c"> C) 2,725 MW</label>
+                    <label class="option-label"><input type="radio" name="q3" value="d"> D) 3,200 MW</label>
+                </div>
+                <div class="hint-toggle" onclick="toggleHint('h3')">Show Guided Learning Hint</div>
+                <div id="h3" class="hint">Guided Learning: It involves 16 projects across 9 major dams.</div>
+            </div>
+
+            <!-- Q4 -->
+            <div class="question" id="q4-block">
+                <div class="q-text">4. What unique advantage do floating solar panels have over land-based panels?</div>
+                <div class="option-group">
+                    <label class="option-label"><input type="radio" name="q4" value="a"> A) 10-15% higher efficiency due to cooling</label>
+                    <label class="option-label"><input type="radio" name="q4" value="b"> B) 50% lower installation costs</label>
+                    <label class="option-label"><input type="radio" name="q4" value="c"> C) No maintenance requirements</label>
+                    <label class="option-label"><input type="radio" name="q4" value="d"> D) Double the generation capacity</label>
+                </div>
+                <div class="hint-toggle" onclick="toggleHint('h4')">Show Guided Learning Hint</div>
+                <div id="h4" class="hint">Guided Learning: Water helps regulate the temperature of the panels.</div>
+            </div>
+
+            <!-- Q5 -->
+            <div class="question" id="q5-block">
+                <div class="q-text">5. Which dam hosts the pilot floating solar project (45 MW)?</div>
+                <div class="option-group">
+                    <label class="option-label"><input type="radio" name="q5" value="a"> A) Bhumibol Dam</label>
+                    <label class="option-label"><input type="radio" name="q5" value="b"> B) Sirindhorn Dam</label>
+                    <label class="option-label"><input type="radio" name="q5" value="c"> C) Srinagarind Dam</label>
+                    <label class="option-label"><input type="radio" name="q5" value="d"> D) Rajjaprabha Dam</label>
+                </div>
+                <div class="hint-toggle" onclick="toggleHint('h5')">Show Guided Learning Hint</div>
+                <div id="h5" class="hint">Guided Learning: Located in Ubon Ratchathani, this was the first major hybrid project.</div>
+            </div>
+
+            <!-- Q6 (Visual) -->
+            <div class="question" id="q6-block">
+                <div class="chart-container">
+                    <div class="viz-title">Table: Electricity Capacity by Source (2024)</div>
+                    <table class="data-table">
+                        <tr><th>Energy Source</th><th>Capacity (MW)</th></tr>
+                        <tr><td>Natural Gas</td><td>25,200</td></tr>
+                        <tr><td>Coal</td><td>6,150</td></tr>
+                        <tr><td>Hydro (Renewable)</td><td>3,812</td></tr>
+                        <tr><td>Solar (Renewable)</td><td>3,000</td></tr>
+                        <tr><td>Wind (Renewable)</td><td>1,500</td></tr>
+                        <tr><td>Biomass (Renewable)</td><td>1,000</td></tr>
+                        <tr><td><strong>Total</strong></td><td><strong>40,662</strong></td></tr>
+                    </table>
+                </div>
+                <div class="q-text">6. Study the table above. What percentage of total capacity is represented by ALL renewable sources combined (Hydro+Solar+Wind+Biomass)?</div>
+                <div class="option-group">
+                    <label class="option-label"><input type="radio" name="q6" value="a"> A) 15.5%</label>
+                    <label class="option-label"><input type="radio" name="q6" value="b"> B) 22.9%</label>
+                    <label class="option-label"><input type="radio" name="q6" value="c"> C) 38.6%</label>
+                    <label class="option-label"><input type="radio" name="q6" value="d"> D) 42.1%</label>
+                </div>
+                <div class="hint-toggle" onclick="toggleHint('h6')">Show Guided Learning Hint</div>
+                <div id="h6" class="hint">Guided Learning: Sum the renewable rows (3812+3000+1500+1000), divide by Total (40662), multiply by 100.</div>
+            </div>
+
+            <!-- Q7 -->
+            <div class="question" id="q7-block">
+                <div class="q-text">7. What is the primary reason biomass energy is important for Thailand?</div>
+                <div class="option-group">
+                    <label class="option-label"><input type="radio" name="q7" value="a"> A) It's the cheapest energy source</label>
+                    <label class="option-label"><input type="radio" name="q7" value="b"> B) Supports farmers and reduces imports</label>
+                    <label class="option-label"><input type="radio" name="q7" value="c"> C) Produces no greenhouse gases</label>
+                    <label class="option-label"><input type="radio" name="q7" value="d"> D) Requires no infrastructure</label>
+                </div>
+                <div class="hint-toggle" onclick="toggleHint('h7')">Show Guided Learning Hint</div>
+                <div id="h7" class="hint">Guided Learning: Think about Thailand's agricultural economy and waste products (rice husk).</div>
+            </div>
+
+            <!-- Q8 (Visual) -->
+            <div class="question" id="q8-block">
+                <div class="chart-container">
+                    <div class="viz-title">Chart: Fossil Fuel Dependency Reduction Goals</div>
+                    <div class="bar-chart">
+                        <div class="bar-wrapper">
+                            <div class="bar-val">85.1%</div>
+                            <div class="bar" style="height: 100%; background: #e74c3c;"></div>
+                            <div class="bar-label">2024 (Current)</div>
+                        </div>
+                        <div class="bar-wrapper">
+                            <div class="bar-val">48%</div>
+                            <div class="bar" style="height: 56%; background: #27ae60;"></div>
+                            <div class="bar-label">2037 (Target)</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="q-text">8. Analyze the graph above. If fossil fuel dependency drops from 85.1% to 48% over 13 years (2024-2037), what is the average annual reduction rate needed?</div>
+                <div class="option-group">
+                    <label class="option-label"><input type="radio" name="q8" value="a"> A) 1.85% per year</label>
+                    <label class="option-label"><input type="radio" name="q8" value="b"> B) 2.85% per year</label>
+                    <label class="option-label"><input type="radio" name="q8" value="c"> C) 3.52% per year</label>
+                    <label class="option-label"><input type="radio" name="q8" value="d"> D) 4.15% per year</label>
+                </div>
+                <div class="hint-toggle" onclick="toggleHint('h8')">Show Guided Learning Hint</div>
+                <div id="h8" class="hint">Guided Learning: (85.1 - 48) / 13 years.</div>
+            </div>
+
+            <!-- Q9 -->
+            <div class="question" id="q9-block">
+                <div class="q-text">9. Which challenge is specific to the BLCP Power Plant?</div>
+                <div class="option-group">
+                    <label class="option-label"><input type="radio" name="q9" value="a"> A) Aging infrastructure</label>
+                    <label class="option-label"><input type="radio" name="q9" value="b"> B) Managing imported coal supply</label>
+                    <label class="option-label"><input type="radio" name="q9" value="c"> C) Water shortages</label>
+                    <label class="option-label"><input type="radio" name="q9" value="d"> D) Gas pipe leaks</label>
+                </div>
+                <div class="hint-toggle" onclick="toggleHint('h9')">Show Guided Learning Hint</div>
+                <div id="h9" class="hint">Guided Learning: BLCP is located at a port and uses Bituminous coal, which is not mined in Thailand.</div>
+            </div>
+
+            <!-- Q10 -->
+            <div class="question" id="q10-block">
+                <div class="q-text">10. What is the capacity of the Korat Wind Farm?</div>
+                <div class="option-group">
+                    <label class="option-label"><input type="radio" name="q10" value="a"> A) 60 MW</label>
+                    <label class="option-label"><input type="radio" name="q10" value="b"> B) 80 MW</label>
+                    <label class="option-label"><input type="radio" name="q10" value="c"> C) 103.5 MW</label>
+                    <label class="option-label"><input type="radio" name="q10" value="d"> D) 207 MW</label>
+                </div>
+                <div class="hint-toggle" onclick="toggleHint('h10')">Show Guided Learning Hint</div>
+                <div id="h10" class="hint">Guided Learning: It is one of the largest wind farms in the Nakhon Ratchasima province.</div>
+            </div>
+
+            <!-- Q11 (Visual) -->
+            <div class="question" id="q11-block">
+                <div class="chart-container">
+                    <div class="viz-title">Table: Planned Floating Solar Projects</div>
+                    <table class="data-table">
+                        <tr><th>Dam Name</th><th>Status</th><th>Avg Capacity per Dam</th></tr>
+                        <tr><td>Sirindhorn</td><td>Operational</td><td rowspan="4" style="vertical-align:middle; text-align:center; font-weight:bold; font-size:22px; color:var(--primary);">~170 MW</td></tr>
+                        <tr><td>Ubol Ratana</td><td>Planned</td></tr>
+                        <tr><td>Bhumibol</td><td>Planned</td></tr>
+                        <tr><td>...13 others</td><td>Planned</td></tr>
+                    </table>
+                </div>
+                <div class="q-text">11. If there are 16 total projects planned, and the average capacity is 170 MW, what is the total estimated capacity?</div>
+                <div class="option-group">
+                    <label class="option-label"><input type="radio" name="q11" value="a"> A) 1,700 MW</label>
+                    <label class="option-label"><input type="radio" name="q11" value="b"> B) 2,210 MW</label>
+                    <label class="option-label"><input type="radio" name="q11" value="c"> C) 2,720 MW</label>
+                    <label class="option-label"><input type="radio" name="q11" value="d"> D) 3,400 MW</label>
+                </div>
+                <div class="hint-toggle" onclick="toggleHint('h11')">Show Guided Learning Hint</div>
+                <div id="h11" class="hint">Guided Learning: 16 * 170. Matches the master plan target.</div>
+            </div>
+
+            <!-- Q12 -->
+            <div class="question" id="q12-block">
+                <div class="q-text">12. What type of coal does Mae Moh Power Plant use?</div>
+                <div class="option-group">
+                    <label class="option-label"><input type="radio" name="q12" value="a"> A) Imported Bituminous</label>
+                    <label class="option-label"><input type="radio" name="q12" value="b"> B) Anthracite</label>
+                    <label class="option-label"><input type="radio" name="q12" value="c"> C) Domestic Lignite</label>
+                    <label class="option-label"><input type="radio" name="q12" value="d"> D) Charcoal</label>
+                </div>
+                <div class="hint-toggle" onclick="toggleHint('h12')">Show Guided Learning Hint</div>
+                <div id="h12" class="hint">Guided Learning: It is located next to a mine in Lampang.</div>
+            </div>
+
+            <!-- Q13 -->
+            <div class="question" id="q13-block">
+                <div class="q-text">13. What percentage of electricity was generated by coal in 2024?</div>
+                <div class="option-group">
+                    <label class="option-label"><input type="radio" name="q13" value="a"> A) 15%</label>
+                    <label class="option-label"><input type="radio" name="q13" value="b"> B) 16.7%</label>
+                    <label class="option-label"><input type="radio" name="q13" value="c"> C) 25%</label>
+                    <label class="option-label"><input type="radio" name="q13" value="d"> D) 40%</label>
+                </div>
+                <div class="hint-toggle" onclick="toggleHint('h13')">Show Guided Learning Hint</div>
+                <div id="h13" class="hint">Guided Learning: It is the second largest source after Natural Gas.</div>
+            </div>
+
+            <!-- Q14 (Visual) -->
+            <div class="question" id="q14-block">
+                <div class="chart-container">
+                    <div class="viz-title">Table: Capacity Factors</div>
+                    <table class="data-table">
+                        <tr><th>Plant Type</th><th>Capacity Factor</th></tr>
+                        <tr><td>Solar</td><td>18%</td></tr>
+                        <tr><td>Hydro</td><td>45%</td></tr>
+                    </table>
+                </div>
+                <div class="q-text">14. If a year has 8,760 hours, how many full-load hours does a Hydro plant (45% factor) generate compared to Solar (18%)?</div>
+                <div class="option-group">
+                    <label class="option-label"><input type="radio" name="q14" value="a"> A) Solar: 1,577 hrs; Hydro: 3,942 hrs</label>
+                    <label class="option-label"><input type="radio" name="q14" value="b"> B) Solar: 2,190 hrs; Hydro: 4,380 hrs</label>
+                    <label class="option-label"><input type="radio" name="q14" value="c"> C) Solar: 1,890 hrs; Hydro: 3,285 hrs</label>
+                    <label class="option-label"><input type="radio" name="q14" value="d"> D) Solar: 1,314 hrs; Hydro: 3,285 hrs</label>
+                </div>
+                <div class="hint-toggle" onclick="toggleHint('h14')">Show Guided Learning Hint</div>
+                <div id="h14" class="hint">Guided Learning: 8760 * 0.45 vs 8760 * 0.18.</div>
+            </div>
+
+            <!-- Q15 -->
+            <div class="question" id="q15-block">
+                <div class="q-text">15. Which province hosts the only operational geothermal plant?</div>
+                <div class="option-group">
+                    <label class="option-label"><input type="radio" name="q15" value="a"> A) Chiang Mai</label>
+                    <label class="option-label"><input type="radio" name="q15" value="b"> B) Nakhon Ratchasima</label>
+                    <label class="option-label"><input type="radio" name="q15" value="c"> C) Phetchabun</label>
+                    <label class="option-label"><input type="radio" name="q15" value="d"> D) Chiang Rai</label>
+                </div>
+                <div class="hint-toggle" onclick="toggleHint('h15')">Show Guided Learning Hint</div>
+                <div id="h15" class="hint">Guided Learning: It is in the Fang district.</div>
+            </div>
+
+            <!-- Q16 -->
+            <div class="question" id="q16-block">
+                <div class="q-text">16. What is the main dispatch advantage of Hydro-Solar Hybrid?</div>
+                <div class="option-group">
+                    <label class="option-label"><input type="radio" name="q16" value="a"> A) Solar day / Hydro night (24h power)</label>
+                    <label class="option-label"><input type="radio" name="q16" value="b"> B) Seasonal switching only</label>
+                    <label class="option-label"><input type="radio" name="q16" value="c"> C) Hydro is backup only</label>
+                    <label class="option-label"><input type="radio" name="q16" value="d"> D) Solar powers the pumps</label>
+                </div>
+                <div class="hint-toggle" onclick="toggleHint('h16')">Show Guided Learning Hint</div>
+                <div id="h16" class="hint">Guided Learning: They complement each other based on daily sunlight availability.</div>
+            </div>
+
+            <!-- Q17 (Visual) -->
+            <div class="question" id="q17-block">
+                <div class="chart-container">
+                    <div class="viz-title">Table: Planned Investment (2030)</div>
+                    <table class="data-table">
+                        <tr><th>Technology</th><th>Share</th></tr>
+                        <tr><td>Floating Solar</td><td>42%</td></tr>
+                        <tr><td>Other Renewables</td><td>58%</td></tr>
+                        <tr><td><strong>Total Budget</strong></td><td><strong>450 Billion Baht</strong></td></tr>
+                    </table>
+                </div>
+                <div class="q-text">17. How much budget is allocated to Floating Solar?</div>
+                <div class="option-group">
+                    <label class="option-label"><input type="radio" name="q17" value="a"> A) 153 Billion</label>
+                    <label class="option-label"><input type="radio" name="q17" value="b"> B) 189 Billion</label>
+                    <label class="option-label"><input type="radio" name="q17" value="c"> C) 216 Billion</label>
+                    <label class="option-label"><input type="radio" name="q17" value="d"> D) 243 Billion</label>
+                </div>
+                <div class="hint-toggle" onclick="toggleHint('h17')">Show Guided Learning Hint</div>
+                <div id="h17" class="hint">Guided Learning: 450 * 0.42.</div>
+            </div>
+
+            <!-- Q18 -->
+            <div class="question" id="q18-block">
+                <div class="q-text">18. Which is NOT a potential geothermal area?</div>
+                <div class="option-group">
+                    <label class="option-label"><input type="radio" name="q18" value="a"> A) San Kamphaeng</label>
+                    <label class="option-label"><input type="radio" name="q18" value="b"> B) Mae Chan</label>
+                    <label class="option-label"><input type="radio" name="q18" value="c"> C) Lamtakong</label>
+                    <label class="option-label"><input type="radio" name="q18" value="d"> D) Wang Chin</label>
+                </div>
+                <div class="hint-toggle" onclick="toggleHint('h18')">Show Guided Learning Hint</div>
+                <div id="h18" class="hint">Guided Learning: Lamtakong is famous for a dam and wind turbines, not hot springs.</div>
+            </div>
+
+            <!-- Q19 -->
+            <div class="question" id="q19-block">
+                <div class="q-text">19. What is a main environmental concern for Tha Tum coal station?</div>
+                <div class="option-group">
+                    <label class="option-label"><input type="radio" name="q19" value="a"> A) Coal ash disposal</label>
+                    <label class="option-label"><input type="radio" name="q19" value="b"> B) Nuclear radiation</label>
+                    <label class="option-label"><input type="radio" name="q19" value="c"> C) Saltwater intrusion</label>
+                    <label class="option-label"><input type="radio" name="q19" value="d"> D) Deforestation</label>
+                </div>
+                <div class="hint-toggle" onclick="toggleHint('h19')">Show Guided Learning Hint</div>
+                <div id="h19" class="hint">Guided Learning: Burning coal produces solid waste residue called ash.</div>
+            </div>
+
+            <!-- Q20 -->
+            <div class="question" id="q20-block">
+                <div class="q-text">20. If demand grows 3% annually from 200,000 GWh (2024), what is the demand in 2030 (6 years)?</div>
+                <div class="option-group">
+                    <label class="option-label"><input type="radio" name="q20" value="a"> A) 224,840 GWh</label>
+                    <label class="option-label"><input type="radio" name="q20" value="b"> B) 238,810 GWh</label>
+                    <label class="option-label"><input type="radio" name="q20" value="c"> C) 253,480 GWh</label>
+                    <label class="option-label"><input type="radio" name="q20" value="d"> D) 268,740 GWh</label>
+                </div>
+                <div class="hint-toggle" onclick="toggleHint('h20')">Show Guided Learning Hint</div>
+                <div id="h20" class="hint">Guided Learning: 200,000 * (1.03)^6.</div>
+            </div>
+
+            <!-- Q21 -->
+            <div class="question" id="q21-block">
+                <div class="q-text">21. What is the capacity of the Lamtakong wind plant?</div>
+                <div class="option-group">
+                    <label class="option-label"><input type="radio" name="q21" value="a"> A) 0.19 MW</label>
+                    <label class="option-label"><input type="radio" name="q21" value="b"> B) 2.50 MW</label>
+                    <label class="option-label"><input type="radio" name="q21" value="c"> C) 60 MW</label>
+                    <label class="option-label"><input type="radio" name="q21" value="d"> D) 80 MW</label>
+                </div>
+                <div class="hint-toggle" onclick="toggleHint('h21')">Show Guided Learning Hint</div>
+                <div id="h21" class="hint">Guided Learning: It's relatively small compared to the commercial farms.</div>
+            </div>
+
+            <!-- Q22 (Visual) -->
+            <div class="question" id="q22-block">
+                <div class="chart-container">
+                    <div class="viz-title">Table: Emission Reduction Scenarios</div>
+                    <table class="data-table">
+                        <tr><th>Method</th><th>Reduction %</th></tr>
+                        <tr><td>Biomass Co-firing</td><td>15%</td></tr>
+                        <tr><td>Ammonia Co-firing</td><td>20%</td></tr>
+                    </table>
+                </div>
+                <div class="q-text">22. If a plant emits 1,000 tons CO2/day, how much is saved annually (365 days) with Biomass Co-firing?</div>
+                <div class="option-group">
+                    <label class="option-label"><input type="radio" name="q22" value="a"> A) 54,750 tons</label>
+                    <label class="option-label"><input type="radio" name="q22" value="b"> B) 65,700 tons</label>
+                    <label class="option-label"><input type="radio" name="q22" value="c"> C) 76,650 tons</label>
+                    <label class="option-label"><input type="radio" name="q22" value="d"> D) 87,600 tons</label>
+                </div>
+                <div class="hint-toggle" onclick="toggleHint('h22')">Show Guided Learning Hint</div>
+                <div id="h22" class="hint">Guided Learning: 1000 * 0.15 * 365.</div>
+            </div>
+
+            <!-- Q23 -->
+            <div class="question" id="q23-block">
+                <div class="q-text">23. Which company operates the GHECO-ONE coal plant?</div>
+                <div class="option-group">
+                    <label class="option-label"><input type="radio" name="q23" value="a"> A) EGAT</label>
+                    <label class="option-label"><input type="radio" name="q23" value="b"> B) BLCP</label>
+                    <label class="option-label"><input type="radio" name="q23" value="c"> C) Glow (GPSC)</label>
+                    <label class="option-label"><input type="radio" name="q23" value="d"> D) Tha Tum</label>
+                </div>
+                <div class="hint-toggle" onclick="toggleHint('h23')">Show Guided Learning Hint</div>
+                <div id="h23" class="hint">Guided Learning: It is a private power producer in Map Ta Phut.</div>
+            </div>
+
+            <!-- Q24 (Visual) -->
+            <div class="question" id="q24-block">
+                <div class="chart-container">
+                    <div class="viz-title">Table: Land/Water Use Efficiency</div>
+                    <table class="data-table">
+                        <tr><th>Type</th><th>Area per MW</th></tr>
+                        <tr><td>Floating Solar</td><td>0.01 km²</td></tr>
+                        <tr><td>Land Solar</td><td>0.025 km²</td></tr>
+                    </table>
+                </div>
+                <div class="q-text">24. For a 45 MW plant, how much land would be needed if it were land-based?</div>
+                <div class="option-group">
+                    <label class="option-label"><input type="radio" name="q24" value="a"> A) 0.45 km²</label>
+                    <label class="option-label"><input type="radio" name="q24" value="b"> B) 1.125 km²</label>
+                    <label class="option-label"><input type="radio" name="q24" value="c"> C) 2.25 km²</label>
+                    <label class="option-label"><input type="radio" name="q24" value="d"> D) 4.5 km²</label>
+                </div>
+                <div class="hint-toggle" onclick="toggleHint('h24')">Show Guided Learning Hint</div>
+                <div id="h24" class="hint">Guided Learning: 45 * 0.025.</div>
+            </div>
+
+            <!-- Q25 -->
+            <div class="question" id="q25-block">
+                <div class="q-text">25. When is the Mae Moh lignite mine planned to close?</div>
+                <div class="option-group">
+                    <label class="option-label"><input type="radio" name="q25" value="a"> A) 2035</label>
+                    <label class="option-label"><input type="radio" name="q25" value="b"> B) 2040</label>
+                    <label class="option-label"><input type="radio" name="q25" value="c"> C) 2051</label>
+                    <label class="option-label"><input type="radio" name="q25" value="d"> D) 2060</label>
+                </div>
+                <div class="hint-toggle" onclick="toggleHint('h25')">Show Guided Learning Hint</div>
+                <div id="h25" class="hint">Guided Learning: It is a long-term plan mentioned in the coal document.</div>
+            </div>
+
+            <button class="btn" onclick="gradeSet1()">Submit Section 1</button>
+            <div id="result1" class="result-box"></div>
+        </div>
+
+        <!-- Set 2: Open Ended -->
+        <div id="set2">
+            <div class="section-title">Section 2: Open-Ended Questions (10 Questions)</div>
+            <p style="font-size:18px; margin-bottom:30px; color:#666; font-style:italic;">Instructions: Provide concise calculations or specific facts based on the data provided.</p>
+
+            <div id="open-questions-container">
+                <!-- Q1 with Visual -->
+                <div class="question">
+                    <div class="chart-container">
+                        <div class="viz-title">Table: Selected Wind Farm Capacities</div>
+                        <table class="data-table">
+                            <tr><th>Farm Name</th><th>Capacity (MW)</th></tr>
+                            <tr><td>Korat</td><td>207.0</td></tr>
+                            <tr><td>Huay Bong 2</td><td>103.5</td></tr>
+                            <tr><td>Huay Bong 3</td><td>103.5</td></tr>
+                            <tr><td>Chaiyaphum</td><td>80.0</td></tr>
+                            <tr><td>Phetchabun</td><td>60.0</td></tr>
+                            <tr><td>Lamtakong</td><td>2.5</td></tr>
+                            <tr><td>Phrom Thep</td><td>0.19</td></tr>
+                        </table>
+                    </div>
+                    <div class="q-text">1. Calculate the total capacity of all wind farms listed in the table above.</div>
+                    <div class="hint-toggle" onclick="toggleHint('ho1')">Show Guided Learning Hint</div>
+                    <div id="ho1" class="hint">Guided Learning: Sum all the values in the Capacity column carefully.</div>
+                    <textarea id="oq1" class="input-field"></textarea>
+                </div>
+
+                <!-- Q2 with Visual -->
+                <div class="question">
+                    <div class="chart-container">
+                        <div class="viz-title">Table: Renewable Energy Targets</div>
+                        <table class="data-table">
+                            <tr><th>Year</th><th>Renewable Share (%)</th></tr>
+                            <tr><td>2024 (Current)</td><td>15%</td></tr>
+                            <tr><td>2037 (Target)</td><td>51%</td></tr>
+                        </table>
+                    </div>
+                    <div class="q-text">2. Using the table above, calculate the required annual growth rate (in percentage points) to reach the 2037 target from 2024 levels.</div>
+                    <div class="hint-toggle" onclick="toggleHint('ho2')">Show Guided Learning Hint</div>
+                    <div id="ho2" class="hint">Guided Learning: Difference in percentage (51-15) divided by the number of years (2037-2024).</div>
+                    <textarea id="oq2" class="input-field"></textarea>
+                </div>
+
+                <!-- Q3 with Visual -->
+                <div class="question">
+                    <div class="chart-container">
+                        <div class="viz-title">Data Card: BLCP Innovation</div>
+                        <div style="background:#fdfcf5; padding:20px; border-left:4px solid var(--accent); font-family: 'Courier New', Courier, monospace;">
+                            <strong>Pilot Project:</strong> Carbon Emission Reduction<br>
+                            <strong>Goal:</strong> Reduce CO2 by 20%<br>
+                            <strong>Method:</strong> Co-firing with NH3 (Ammonia)
+                        </div>
+                    </div>
+                    <div class="q-text">3. Based on the Data Card, name the specific technology being explored at BLCP Power Plant to reduce CO2 emissions.</div>
+                    <div class="hint-toggle" onclick="toggleHint('ho3')">Show Guided Learning Hint</div>
+                    <div id="ho3" class="hint">Guided Learning: Look for the chemical formula NH3 in the data card.</div>
+                    <textarea id="oq3" class="input-field"></textarea>
+                </div>
+
+                <!-- Q4 with Visual -->
+                <div class="question">
+                    <div class="chart-container">
+                        <div class="viz-title">List: Dams in Master Plan</div>
+                        <ul style="font-size:18px; line-height:1.8; list-style-type:none; padding-left:0;">
+                            <li>🔹 1. Sirindhorn</li>
+                            <li>🔹 2. Ubol Ratana</li>
+                            <li>🔹 3. Bhumibol</li>
+                            <li>🔹 4. Srinagarind</li>
+                            <li>🔹 5. Vajiralongkorn</li>
+                            <li>🔹 6. Chulabhorn</li>
+                            <li>🔹 7. Bang Lang</li>
+                            <li>🔹 8. Rajjaprabha</li>
+                            <li>🔹 9. Sirikit</li>
+                        </ul>
+                    </div>
+                    <div class="q-text">4. Count the number of major dams included in the hydro-solar integration master plan list above.</div>
+                    <div class="hint-toggle" onclick="toggleHint('ho4')">Show Guided Learning Hint</div>
+                    <div id="ho4" class="hint">Guided Learning: Simply count the items in the provided list.</div>
+                    <textarea id="oq4" class="input-field"></textarea>
+                </div>
+
+                <!-- Q5 with Visual -->
+                <div class="question">
+                    <div class="chart-container">
+                        <div class="viz-title">Chart: Wind Farm Extremes</div>
+                        <div class="bar-chart">
+                            <div class="bar-wrapper">
+                                <div class="bar-val">207 MW</div>
+                                <div class="bar" style="height: 100%; background: var(--success);"></div>
+                                <div class="bar-label">Korat (Max)</div>
+                            </div>
+                            <div class="bar-wrapper">
+                                <div class="bar-val">0.19 MW</div>
+                                <div class="bar" style="height: 5%; background: var(--danger);"></div>
+                                <div class="bar-label">Phrom Thep (Min)</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="q-text">5. Calculate the difference in capacity between the largest and smallest wind farms shown in the chart.</div>
+                    <div class="hint-toggle" onclick="toggleHint('ho5')">Show Guided Learning Hint</div>
+                    <div id="ho5" class="hint">Guided Learning: Subtract 0.19 from 207.</div>
+                    <textarea id="oq5" class="input-field"></textarea>
+                </div>
+
+                <!-- Q6 with Visual -->
+                <div class="question">
+                    <div class="chart-container">
+                        <div class="viz-title">Pie Chart Data: Generation Mix (2024)</div>
+                        <div style="display:flex; gap:20px; align-items:center; margin-top:20px; justify-content:center;">
+                            <div style="display:flex; align-items:center; gap:8px;"><div style="width:15px; height:15px; background:var(--primary);"></div> <strong>Natural Gas: 68.3%</strong></div>
+                            <div style="display:flex; align-items:center; gap:8px;"><div style="width:15px; height:15px; background:var(--danger);"></div> Coal: 16.7%</div>
+                            <div style="display:flex; align-items:center; gap:8px;"><div style="width:15px; height:15px; background:var(--success);"></div> Renewables: 15%</div>
+                        </div>
+                    </div>
+                    <div class="q-text">6. Identify the primary fuel source that accounted for approximately 68.3% of the generation mix in 2024.</div>
+                    <div class="hint-toggle" onclick="toggleHint('ho6')">Show Guided Learning Hint</div>
+                    <div id="ho6" class="hint">Guided Learning: Look for the highest percentage in the legend.</div>
+                    <textarea id="oq6" class="input-field"></textarea>
+                </div>
+
+                <!-- Q7 with Visual -->
+                <div class="question">
+                    <div class="chart-container">
+                        <div class="viz-title">Map Data: Geothermal Sites</div>
+                        <table class="data-table">
+                            <tr><th>Site Name</th><th>Province</th><th>Status</th></tr>
+                            <tr><td>Fang</td><td>Chiang Mai</td><td><span style="color:var(--success); font-weight:bold;">Operational</span></td></tr>
+                            <tr><td>San Kamphaeng</td><td>Chiang Mai</td><td>Potential</td></tr>
+                            <tr><td>Mae Chan</td><td>Chiang Rai</td><td>Potential</td></tr>
+                        </table>
+                    </div>
+                    <div class="q-text">7. Identify the province where Thailand's only OPERATIONAL geothermal power plant is located.</div>
+                    <div class="hint-toggle" onclick="toggleHint('ho7')">Show Guided Learning Hint</div>
+                    <div id="ho7" class="hint">Guided Learning: Check the 'Status' column for 'Operational'.</div>
+                    <textarea id="oq7" class="input-field"></textarea>
+                </div>
+
+                <!-- Q8 with Visual -->
+                <div class="question">
+                    <div class="chart-container">
+                        <div class="viz-title">Table: Mae Moh Unit Capacities</div>
+                        <table class="data-table">
+                            <tr><th>Units</th><th>Capacity (MW)</th></tr>
+                            <tr><td>Units 8-13</td><td>1,620</td></tr>
+                            <tr><td>Unit 14</td><td>600</td></tr>
+                            <tr><td><strong>Total</strong></td><td style="color:var(--accent); font-weight:bold;"><strong>?</strong></td></tr>
+                        </table>
+                    </div>
+                    <div class="q-text">8. Calculate the total capacity of the Mae Moh Power Plant by adding the unit groups.</div>
+                    <div class="hint-toggle" onclick="toggleHint('ho8')">Show Guided Learning Hint</div>
+                    <div id="ho8" class="hint">Guided Learning: Add 1620 + 600.</div>
+                    <textarea id="oq8" class="input-field"></textarea>
+                </div>
+
+                <!-- Q9 with Visual -->
+                <div class="question">
+                    <div class="chart-container">
+                        <div class="viz-title">Data Card: Mae Moh Fuel Specs</div>
+                        <div style="background:#fdfcf5; padding:20px; border-left:4px solid var(--accent);">
+                            <strong>Source:</strong> Domestic Mine (Lampang)<br>
+                            <strong>Type:</strong> Lignite (Brown Coal)<br>
+                            <strong>Calorific Value:</strong> Low-Medium
+                        </div>
+                    </div>
+                    <div class="q-text">9. Name the specific type of coal used at Mae Moh Power Plant mentioned in the Data Card.</div>
+                    <div class="hint-toggle" onclick="toggleHint('ho9')">Show Guided Learning Hint</div>
+                    <div id="ho9" class="hint">Guided Learning: Look for the coal type listed under 'Type'.</div>
+                    <textarea id="oq9" class="input-field"></textarea>
+                </div>
+
+                <!-- Q10 with Visual -->
+                <div class="question">
+                    <div class="chart-container">
+                        <div class="viz-title">Table: Fossil Fuel Generation (2024)</div>
+                        <table class="data-table">
+                            <tr><th>Fuel</th><th>Percentage</th></tr>
+                            <tr><td>Natural Gas</td><td>68.3%</td></tr>
+                            <tr><td>Coal/Lignite</td><td>16.7%</td></tr>
+                            <tr><td>Oil/Diesel</td><td>0.1%</td></tr>
+                        </table>
+                    </div>
+                    <div class="q-text">10. Calculate the total percentage of electricity generated from all fossil fuels combined in 2024.</div>
+                    <div class="hint-toggle" onclick="toggleHint('ho10')">Show Guided Learning Hint</div>
+                    <div id="ho10" class="hint">Guided Learning: Sum 68.3 + 16.7 + 0.1.</div>
+                    <textarea id="oq10" class="input-field"></textarea>
+                </div>
+            </div>
+
+            <button class="btn" onclick="gradeSet2()">Submit Section 2</button>
+            <button class="btn" id="dl-btn" style="background:linear-gradient(to right, #27ae60, #2ecc71); display:none;" onclick="downloadReport()">Download Report</button>
+            <div id="result2" class="result-box"></div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // --- SCORING DATA ---
+    const answersSet1 = {
+        q1: {correct: "b", explanation: "Natural gas accounted for 68.3%."},
+        q2: {correct: "c", explanation: "Fang Geothermal uses earth heat, not coal."},
+        q3: {correct: "c", explanation: "Master plan is 2,725 MW."},
+        q4: {correct: "a", explanation: "Water cooling increases efficiency by ~10-15%."},
+        q5: {correct: "b", explanation: "Sirindhorn Dam is the pilot site."},
+        q6: {correct: "b", explanation: "Total Renewable = 9312 / 40662 = 22.9%."},
+        q7: {correct: "b", explanation: "Supports farmers and reduces imports."},
+        q8: {correct: "b", explanation: "(85.1 - 48) / 13 = 2.85%."},
+        q9: {correct: "b", explanation: "BLCP uses imported coal."},
+        q10: {correct: "d", explanation: "Korat Wind Farm is 207 MW."},
+        q11: {correct: "c", explanation: "16 * 170 = 2,720 MW."},
+        q12: {correct: "c", explanation: "Domestic Lignite."},
+        q13: {correct: "b", explanation: "Coal was 16.7%."},
+        q14: {correct: "a", explanation: "Solar: 1577, Hydro: 3942."},
+        q15: {correct: "a", explanation: "Chiang Mai (Fang district)."},
+        q16: {correct: "a", explanation: "Solar day, Hydro night."},
+        q17: {correct: "b", explanation: "450 * 0.42 = 189 Billion."},
+        q18: {correct: "c", explanation: "Lamtakong is wind/hydro, not geothermal."},
+        q19: {correct: "a", explanation: "Coal ash disposal."},
+        q20: {correct: "b", explanation: "200k * 1.03^6 = 238,810."},
+        q21: {correct: "b", explanation: "Lamtakong wind is 2.50 MW."},
+        q22: {correct: "a", explanation: "150 * 365 = 54,750 tons."},
+        q23: {correct: "c", explanation: "Glow (GPSC)."},
+        q24: {correct: "b", explanation: "45 * 0.025 = 1.125 km²."},
+        q25: {correct: "c", explanation: "Closes in 2051."}
+    };
+
+    const answersSet2 = [
+        "556.69 MW", "2.77%", "Ammonia co-firing", "9 dams", "206.81 MW", 
+        "Natural Gas", "Chiang Mai", "2,220 MW", "Lignite", "85.1%"
+    ];
+
+    function toggleHint(id) {
+        const el = document.getElementById(id);
+        el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+    }
+
+    function gradeSet1() {
+        let score = 0;
+        let total = 25;
+        let feedbackHTML = "<h3>Section 1 Results</h3><div style='text-align:left;'>";
+
+        for (let i = 1; i <= total; i++) {
+            const qName = 'q' + i;
+            const selected = document.querySelector(`input[name="${qName}"]:checked`);
+            const qBlock = document.getElementById(qName + '-block');
+            
+            if (selected && selected.value === answersSet1[qName].correct) {
+                score++;
+                qBlock.style.borderLeft = "8px solid var(--success)";
+            } else {
+                qBlock.style.borderLeft = "8px solid var(--danger)";
+                feedbackHTML += `<p><strong>Q${i}:</strong> Incorrect. <span class="correct-answer">Correct: ${answersSet1[qName].correct.toUpperCase()}</span>. <span class="explanation">${answersSet1[qName].explanation}</span></p>`;
+            }
+        }
+        
+        feedbackHTML += "</div>";
+        const resultBox = document.getElementById('result1');
+        resultBox.innerHTML = `<div class="score-large">${score} / ${total}</div>` + feedbackHTML;
+        resultBox.style.display = 'block';
+        // Smooth scroll to results
+        resultBox.scrollIntoView({ behavior: 'smooth' });
+        return score;
+    }
+
+    function gradeSet2() {
+        // Simple display logic for Section 2, as auto-grading text is complex
+        let feedbackHTML = "<h3>Section 2 Model Answers</h3><div style='text-align:left;'>";
+        
+        answersSet2.forEach((ans, index) => {
+            const userAns = document.getElementById('oq' + (index+1)).value;
+            feedbackHTML += `<p><strong>Q${index+1}:</strong> Your Answer: <em>${userAns}</em><br>Suggested Answer: <span class="correct-answer">${ans}</span></p>`;
+        });
+        
+        feedbackHTML += "</div>";
+        const resultBox = document.getElementById('result2');
+        resultBox.innerHTML = feedbackHTML;
+        resultBox.style.display = 'block';
+        document.getElementById('dl-btn').style.display = 'block';
+        resultBox.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function downloadReport() {
+        const name = document.getElementById('studentName').value || "Student";
+        const id = document.getElementById('studentID').value || "ID";
+        
+        let content = `SMBP 3.4 EXAM REPORT\nStudent: ${name} (${id})\nDate: ${new Date().toLocaleDateString()}\n\nSECTION 1 SCORES:\n`;
+        
+        // Add Section 1 data
+        for (let i = 1; i <= 25; i++) {
+            const qName = 'q' + i;
+            const selected = document.querySelector(`input[name="${qName}"]:checked`);
+            const status = (selected && selected.value === answersSet1[qName].correct) ? "Correct" : "Incorrect";
+            content += `Q${i}: ${status}\n`;
+        }
+
+        content += `\nSECTION 2 ANSWERS:\n`;
+        answersSet2.forEach((ans, index) => {
+            const userAns = document.getElementById('oq' + (index+1)).value;
+            content += `Q${index+1}: ${userAns} (Model: ${ans})\n`;
+        });
+
+        const blob = new Blob([content], { type: 'application/msword' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `${name}_Exam_Report.doc`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+</script>
+
+</body>
+</html>
